@@ -31,7 +31,7 @@ const posts = () => {
             return
         }
 
-        const fetchProducts = async () => {
+        const fetchPosts = async () => {
             try {
                 const response = await fetch('https://jsonplaceholder.typicode.com/posts')
                 if (!response.ok) {
@@ -47,22 +47,7 @@ const posts = () => {
             }
         }
 
-        const fetchCategories = async () => {
-            try {
-                const response = await fetch('https://jsonplaceholder.typicode.com/posts')
-                if (!response.ok) {
-                    throw new Error('Error al cargar las categorías')
-                }
-
-                const data = await response.json()
-                setCategories(data)
-            } catch (err) {
-                console.warn(err)
-            }
-        }
-
-        fetchProducts()
-        fetchCategories()
+        fetchPosts()
     }, [navigate, token])
 
     const handlePageChange = (page) => {
@@ -102,7 +87,7 @@ const posts = () => {
         }
     }
 
-    const handleUpdateProduct = async (formData) => {
+    const handleUpdatePosts = async (formData) => {
         setPostsError('')
         setPostsSuccess('')
         setPostsSubmitting(true)
@@ -201,7 +186,7 @@ const posts = () => {
     const [showDeleteConfirm, setShowDeleteConfirm] = useState(false)
     const [postsToDelete, setPostsToDelete] = useState(null)
 
-    const handleCreateProduct = async (formData) => {
+    const handleCreatePosts = async (formData) => {
         setPostsError('')
         setPostsSuccess('')
         setPostsSubmitting(true)
@@ -219,9 +204,9 @@ const posts = () => {
             }
 
             const data = await response.json()
-            const newProduct = { ...data, source: 'local' }
-            setPosts((prev) => [newProduct, ...(prev || [])])
-            setPostsSuccess('posts creado correctamente. ID: ' + (newProduct.id || '—'))
+            const newPosts = { ...data, source: 'local' }
+            setPosts((prev) => [newPosts, ...(prev || [])])
+            setPostsSuccess('posts creado correctamente. ID: ' + (newPosts.id || '—'))
             setShowPostsForm(false)
             setEditingPost(null)
             setCurrentPage(1)
@@ -270,7 +255,7 @@ const posts = () => {
                             type="text"
                             value={searchTerm}
                             onChange={handleSearchChange}
-                            placeholder="Buscar por título, descripción o categoría"
+                            placeholder="Buscar por título, descripción"
                             className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none shadow-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
                         />
                     </div>
@@ -281,7 +266,7 @@ const posts = () => {
                 {showProductForm && (
                     <PostsForm
                         initialData={editingPosts || {}}
-                        onSubmit={editingPosts ? handleUpdateProduct : handleCreateProduct}
+                        onSubmit={editingPosts ? handleUpdatePosts : handleCreatePosts}
                         submitting={productSubmitting || loadingPostsDetail}
                         onClose={() => {
                             setShowPostsForm(false)

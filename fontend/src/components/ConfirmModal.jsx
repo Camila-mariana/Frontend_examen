@@ -1,11 +1,11 @@
 import { useRef, useEffect } from 'react' 
 
 const ConfirmModal = ({ title, message, onConfirm, onCancel, isOpen = false, isDangerous = false }) => {
+
   const overlayRef = useRef(null)
 
   useEffect(() => {
     const onKey = (e) => {
-
       if (e.key === 'Escape') onCancel && onCancel()
     }
 
@@ -23,6 +23,7 @@ const ConfirmModal = ({ title, message, onConfirm, onCancel, isOpen = false, isD
   }
 
   if (!isOpen) return null 
+
   return (
     <div
       ref={overlayRef}
